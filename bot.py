@@ -1,9 +1,3 @@
-"""Telegram bot: download a direct HTTP(S) link and upload it to Telegram.
-
-Uses Pyrogram/MTProto rather than the HTTP Bot API, so bot uploads can be up to
-Telegram's ~2 GB bot limit instead of the Bot API's 50 MB limit.
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -16,6 +10,7 @@ import time
 from dataclasses import dataclass, field
 
 from pyrogram import Client, filters, idle
+from pyrogram.enums import ParseMode
 from pyrogram.errors import FloodWait, RPCError
 from pyrogram.types import Message
 
@@ -254,7 +249,7 @@ async def start_handler(_: Client, message: Message) -> None:
         "/cancel — stop the current job\n"
         "/id — your Telegram user ID\n\n"
         f"<b>Limit:</b> up to {cfg.max_file_size_mb} MB per file.",
-        parse_mode="html",
+        parse_mode=ParseMode.HTML,
     )
 
 
@@ -281,7 +276,7 @@ async def help_handler(_: Client, message: Message) -> None:
         f"limit). One active job per user; {cfg.max_concurrent_jobs} job(s) run "
         "at once overall.\n\n"
         "<b>Commands:</b> /status · /cancel · /id",
-        parse_mode="html",
+        parse_mode=ParseMode.HTML,
     )
 
 
@@ -291,7 +286,7 @@ async def id_handler(_: Client, message: Message) -> None:
         f"Your Telegram user ID is:\n<code>{message.from_user.id}</code>\n\n"
         "Put it in <code>ALLOWED_USER_IDS</code> in the bot's .env file to "
         "authorize yourself.",
-        parse_mode="html",
+        parse_mode=ParseMode.HTML,
     )
 
 
@@ -311,7 +306,7 @@ async def status_handler(_: Client, message: Message) -> None:
         f"<b>Current job:</b> {job.phase}\n"
         f"<b>Elapsed:</b> {elapsed}\n\n"
         f"{job.last_text or 'Waiting for a free slot...'}",
-        parse_mode="html",
+        parse_mode=ParseMode.HTML,
     )
 
 
