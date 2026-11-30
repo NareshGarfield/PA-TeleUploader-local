@@ -1,0 +1,28 @@
+[Unit]
+Description=Telegram Direct Link Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telegrambot
+Group=telegrambot
+WorkingDirectory=/opt/telegram-direct-link-bot
+EnvironmentFile=/opt/telegram-direct-link-bot/.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/telegram-direct-link-bot/.venv/bin/python /opt/telegram-direct-link-bot/bot.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# Hardening: the app only needs to write inside downloads/.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/telegram-direct-link-bot/downloads
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

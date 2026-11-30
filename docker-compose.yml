@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    container_name: telegram-direct-link-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # The named volume is mounted at /data, so keep downloads there even if
+      # DOWNLOAD_DIR in .env is a relative local path.
+      DOWNLOAD_DIR: /data/downloads
+    volumes:
+      - bot-data:/data
+    stop_grace_period: 20s
+
+volumes:
+  bot-data:

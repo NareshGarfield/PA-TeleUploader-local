@@ -1,0 +1,13 @@
+.env
+.git
+.gitignore
+.venv/
+venv/
+downloads/
+downloads-test/
+__pycache__/
+*.py[cod]
+*.session
+*.session-journal
+tests/
+README.md

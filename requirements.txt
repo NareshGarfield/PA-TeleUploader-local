@@ -1,0 +1,6 @@
+pyrogram==2.0.106
+# Speed-up for uploads; wheels exist for Python 3.10/3.11. On newer Python it is
+# skipped and Pyrogram falls back to slower pure-Python crypto.
+TgCrypto==1.2.5; python_version < "3.12"
+aiohttp>=3.9.5,<4
+python-dotenv>=1.0,<2
